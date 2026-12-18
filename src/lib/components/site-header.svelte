@@ -42,9 +42,12 @@
 						</Button>
 					{/snippet}
 				</Sheet.Trigger>
-				<Sheet.Content side="right" class="w-72">
+				<Sheet.Content
+					side="right"
+					class="w-72 border-[#c9a14a]/50 bg-primary text-primary-foreground [&_[data-slot=sheet-close]]:bg-white/15 [&_[data-slot=sheet-close]]:text-white"
+				>
 					<Sheet.Header>
-						<Sheet.Title class="-mx-4 -mt-4 bg-primary px-4 py-3">
+						<Sheet.Title>
 							<Logo />
 						</Sheet.Title>
 					</Sheet.Header>
@@ -52,12 +55,12 @@
 						{#each site.nav as item (item.href)}
 							<a
 								href={item.href}
-								class="group flex items-center gap-3 rounded-md px-2 py-3 text-base text-foreground/90 transition-colors hover:bg-muted hover:text-foreground"
+								class="group flex items-center gap-3 rounded-md px-2 py-3 text-base text-primary-foreground/90 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground"
 								onclick={() => (mobileOpen = false)}
 							>
 								<NavIcon
 									key={item.icon}
-									class="size-5 text-primary transition-[scale] duration-300 ease-out group-hover:scale-125"
+									class="size-5 transition-[scale] duration-300 ease-out group-hover:scale-125"
 								/>
 								{item.label}
 							</a>
