@@ -26,9 +26,17 @@
 		<div
 			class="mx-auto grid max-w-5xl grid-cols-1 items-center gap-5 px-5 py-6 text-center font-heading text-sm sm:grid-cols-3"
 		>
-			<!-- left slot intentionally empty (keeps the copyright centred) — no
-			     developer credit unless the site owner asks for one -->
-			<div class="hidden sm:block" aria-hidden="true"></div>
+			<p class="sm:text-left">
+				Designed by
+				<a
+					href={site.developer.url}
+					target="_blank"
+					rel="noopener"
+					class="underline underline-offset-2 transition-colors hover:text-primary"
+				>
+					{site.developer.name}
+				</a>
+			</p>
 
 			<div>
 				<p>Copyright © {year} {site.domain}</p>

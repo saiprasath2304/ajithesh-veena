@@ -2,8 +2,9 @@
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { site } from '$lib/site.js';
-	import MusicIcon from '@lucide/svelte/icons/music';
-	import Volume2Icon from '@lucide/svelte/icons/volume-2';
+	// MUSIC OFF — uncomment to restore
+	// import MusicIcon from '@lucide/svelte/icons/music';
+	// import Volume2Icon from '@lucide/svelte/icons/volume-2';
 
 	/**
 	 * First-visit intro: the animated AV logo plays on black, then the visitor
@@ -13,6 +14,9 @@
 	 * Why a button: browsers refuse to autoplay sound until the visitor has
 	 * interacted with the page, so a "play music on arrival" can only be honoured
 	 * through a click. The Enter button is that click.
+	 *
+	 * MUSIC IS CURRENTLY OFF. To bring it back, uncomment every block marked
+	 * "MUSIC OFF" below, and delete the plain Enter button's `enter(false)` one.
 	 *
 	 * Shown once per browser session (sessionStorage) — the inline script in
 	 * src/app.html hides it before first paint on later page loads.
@@ -26,16 +30,19 @@
 	const SEEN_KEY = 'av-intro-seen';
 	const VIDEO_SRC = '/intro/logo-intro.mp4';
 	const POSTER_SRC = '/intro/logo-intro-poster.jpg';
-	const AUDIO_SRC = '/intro/kurumugil-intro.mp3';
-	const MUSIC_VOLUME = 0.8;
+	// MUSIC OFF — uncomment to restore
+	// const AUDIO_SRC = '/intro/kurumugil-intro.mp3';
+	// const MUSIC_VOLUME = 0.8;
 
 	let visible = $state(true);
 	let ready = $state(false);
 	let ended = $state(false);
 	let reduceMotion = $state(false);
-	let playing = $state(false);
+	// MUSIC OFF — uncomment to restore
+	// let playing = $state(false);
 	let enterButton = $state<HTMLButtonElement | null>(null);
-	let audio: HTMLAudioElement | null = null;
+	// MUSIC OFF — uncomment to restore
+	// let audio: HTMLAudioElement | null = null;
 
 	onMount(() => {
 		if (document.documentElement.classList.contains('intro-skip')) {
@@ -44,9 +51,10 @@
 		}
 		reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-		audio = new Audio(AUDIO_SRC);
-		audio.preload = 'auto';
-		audio.addEventListener('ended', () => (playing = false));
+		// MUSIC OFF — uncomment to restore
+		// audio = new Audio(AUDIO_SRC);
+		// audio.preload = 'auto';
+		// audio.addEventListener('ended', () => (playing = false));
 
 		const revealTimer = setTimeout(
 			async () => {
@@ -66,6 +74,7 @@
 		};
 	});
 
+	// MUSIC OFF: `withMusic` is unused while the block below is commented out
 	function enter(withMusic: boolean) {
 		if (!visible) return;
 		try {
@@ -73,32 +82,34 @@
 		} catch {
 			// private mode etc. — the intro just shows again next load
 		}
-		if (withMusic && audio) {
-			audio.volume = MUSIC_VOLUME;
-			audio
-				.play()
-				.then(() => (playing = true))
-				.catch(() => (playing = false));
-		}
+		// MUSIC OFF — uncomment to restore
+		// if (withMusic && audio) {
+		// 	audio.volume = MUSIC_VOLUME;
+		// 	audio
+		// 		.play()
+		// 		.then(() => (playing = true))
+		// 		.catch(() => (playing = false));
+		// }
 		visible = false;
 		document.documentElement.classList.add('intro-done');
 	}
 
-	/** Gentle fade rather than a hard cut when the visitor silences it. */
-	function stopMusic() {
-		const a = audio;
-		if (!a) return;
-		playing = false;
-		const start = a.volume;
-		const t0 = performance.now();
-		const step = (now: number) => {
-			const k = Math.min(1, (now - t0) / 600);
-			a.volume = start * (1 - k);
-			if (k < 1) requestAnimationFrame(step);
-			else a.pause();
-		};
-		requestAnimationFrame(step);
-	}
+	// MUSIC OFF — uncomment to restore
+	// /** Gentle fade rather than a hard cut when the visitor silences it. */
+	// function stopMusic() {
+	// 	const a = audio;
+	// 	if (!a) return;
+	// 	playing = false;
+	// 	const start = a.volume;
+	// 	const t0 = performance.now();
+	// 	const step = (now: number) => {
+	// 		const k = Math.min(1, (now - t0) / 600);
+	// 		a.volume = start * (1 - k);
+	// 		if (k < 1) requestAnimationFrame(step);
+	// 		else a.pause();
+	// 	};
+	// 	requestAnimationFrame(step);
+	// }
 </script>
 
 {#if visible}
@@ -136,6 +147,16 @@
 			<button
 				bind:this={enterButton}
 				type="button"
+				onclick={() => enter(false)}
+				class="intro-enter flex items-center gap-3 rounded-full border border-[#c9a14a]/70 px-9 py-3 text-sm font-medium tracking-[0.35em] text-[#ecd9a4] uppercase transition-all duration-300 hover:scale-105 hover:border-[#c9a14a] hover:bg-[#c9a14a]/15 focus-visible:ring-2 focus-visible:ring-[#c9a14a] focus-visible:outline-none"
+				class:intro-enter-pulse={ended}
+			>
+				Enter
+			</button>
+			<!-- MUSIC OFF — replace the button above with these two:
+			<button
+				bind:this={enterButton}
+				type="button"
 				onclick={() => enter(true)}
 				class="intro-enter flex items-center gap-3 rounded-full border border-[#c9a14a]/70 px-9 py-3 text-sm font-medium tracking-[0.35em] text-[#ecd9a4] uppercase transition-all duration-300 hover:scale-105 hover:border-[#c9a14a] hover:bg-[#c9a14a]/15 focus-visible:ring-2 focus-visible:ring-[#c9a14a] focus-visible:outline-none"
 				class:intro-enter-pulse={ended}
@@ -150,10 +171,12 @@
 			>
 				Enter without sound
 			</button>
+			-->
 		</div>
 	</div>
 {/if}
 
+<!-- MUSIC OFF — uncomment to restore
 {#if playing}
 	<button
 		type="button"
@@ -167,6 +190,7 @@
 		Kurumugil · Stop
 	</button>
 {/if}
+-->
 
 <style>
 	/* Soften the video's rectangular edge into the black page */

@@ -19,7 +19,13 @@ export const site = {
 	// src/lib/assets/logo.(svg|png|jpg|webp) it replaces this text automatically
 	// (see logo.svelte) — the name still appears as alt text/copyright.
 	brand: 'AjiteshVeena',
-	domain: 'ajiteshveena.in', // TODO: confirm once the domain is registered/live
+	domain: 'ajiteshveena.com', // TODO: confirm once the domain is registered/live
+
+	// Footer "Designed by …" credit — change the name or portfolio link here.
+	developer: {
+		name: 'Saiprasath',
+		url: 'https://sp-portfolio-svelte.vercel.app'
+	},
 
 	// Kept for <title> tags / JSON-LD only — not shown as visible page copy
 	// (the hero/footer used to show "role · location"; removed since the
