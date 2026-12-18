@@ -19,7 +19,7 @@ export const site = {
 	// src/lib/assets/logo.(svg|png|jpg|webp) it replaces this text automatically
 	// (see logo.svelte) — the name still appears as alt text/copyright.
 	brand: 'AjiteshVeena',
-	domain: 'ajiteshveena.com', // TODO: confirm once the domain is registered/live
+	domain: 'ajiteshveena.com',
 
 	// Footer "Designed by …" credit — change the name or portfolio link here.
 	developer: {
@@ -40,7 +40,7 @@ export const site = {
 		'S Ajitesh is a Carnatic veena artist performing classical kritis and contemporary arrangements. Concerts, recordings and contact.',
 
 	// Absolute site URL (no trailing slash).
-	url: 'https://ajiteshveena.in', // TODO: confirm once the domain is live
+	url: 'https://ajiteshveena.com',
 
 	// Short bio — shown in the About section. Sourced from the press-kit PDF.
 	// Keep it to 2–3 paragraphs.

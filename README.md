@@ -110,7 +110,7 @@ The repo has a `vercel.json` that builds to the static `build/` directory.
    - `PUBLIC_WEB3FORMS_ACCESS_KEY`
    - `PUBLIC_EVENTS_SHEET_CSV_URL`
    - `PUBLIC_JOURNEY_SHEET_CSV_URL`
-4. Deploy. Once `ajiteshveena.in` (or whichever domain) is attached, update
+4. Deploy. Once `ajiteshveena.com` (or whichever domain) is attached, update
    `site.url` / `site.domain` in `src/lib/site.ts` for correct canonical / Open
    Graph tags and the footer copyright line.
 
