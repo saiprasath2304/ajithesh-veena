@@ -5,6 +5,7 @@
 	import { site } from '$lib/site.js';
 	import SiteHeader from '$lib/components/site-header.svelte';
 	import SiteFooter from '$lib/components/site-footer.svelte';
+	import IntroSplash from '$lib/components/intro-splash.svelte';
 
 	let { children } = $props();
 
@@ -26,6 +27,7 @@
 </svelte:head>
 
 <Toaster position="bottom-right" />
+<IntroSplash />
 
 <div id="top" class="flex min-h-dvh flex-col">
 	<SiteHeader />

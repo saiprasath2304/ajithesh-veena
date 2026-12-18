@@ -1,19 +1,53 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { fade } from 'svelte/transition';
 	import { site } from '$lib/site.js';
 	import SocialStrip from './social-strip.svelte';
+	import ChevronUpIcon from '@lucide/svelte/icons/chevron-up';
 
 	const year = new Date().getFullYear();
+
+	// Floating "back to top" button, shown once the visitor has scrolled a bit.
+	let showTop = $state(false);
+	onMount(() => {
+		const onScroll = () => (showTop = window.scrollY > 600);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	});
 </script>
 
-<footer class="bg-primary text-primary-foreground">
-	<div
-		class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-5 py-6 text-center sm:flex-row sm:text-left"
-	>
-		<div class="text-xs">
-			<p>© {year} {site.domain}</p>
-			<p class="text-primary-foreground/80">All rights reserved</p>
-		</div>
+<footer class="mt-6">
+	<!-- gold temple spires rising from a maroon band — mirrors the header border -->
+	<div class="temple-border" aria-hidden="true"></div>
+	<div class="h-1.5 bg-primary" aria-hidden="true"></div>
 
-		<SocialStrip variant="inverted" size="sm" />
+	<div class="bg-muted text-foreground">
+		<div
+			class="mx-auto grid max-w-5xl grid-cols-1 items-center gap-5 px-5 py-6 text-center font-heading text-sm sm:grid-cols-3"
+		>
+			<!-- left slot intentionally empty (keeps the copyright centred) — no
+			     developer credit unless the site owner asks for one -->
+			<div class="hidden sm:block" aria-hidden="true"></div>
+
+			<div>
+				<p>Copyright © {year} {site.domain}</p>
+				<p class="mt-0.5 text-xs text-muted-foreground">All rights reserved</p>
+			</div>
+
+			<SocialStrip variant="plain" size="sm" class="justify-center gap-4 sm:justify-end" />
+		</div>
 	</div>
 </footer>
+
+{#if showTop}
+	<a
+		href="#top"
+		transition:fade={{ duration: 200 }}
+		class="fixed right-5 bottom-5 z-40 flex size-10 items-center justify-center rounded-md bg-foreground text-background shadow-lg transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-primary"
+		aria-label="Back to top"
+		title="Back to top"
+	>
+		<ChevronUpIcon class="size-5" />
+	</a>
+{/if}

@@ -27,7 +27,7 @@
 	<div class="mx-auto max-w-5xl px-5">
 		<header class="mb-12 max-w-2xl">
 			{#if icon}
-				<div class="mb-5 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+				<div class="mb-5 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-[scale] duration-300 ease-out hover:scale-110">
 					<NavIcon key={icon} class="size-6" />
 				</div>
 			{/if}

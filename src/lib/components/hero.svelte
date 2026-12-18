@@ -41,10 +41,10 @@
 	<div class="relative mx-auto w-full max-w-5xl px-5">
 		<div class="max-w-lg">
 			<h1
-				class="font-display text-6xl leading-[0.92] font-black text-balance text-white italic sm:text-7xl md:text-8xl"
+				class="font-display text-6xl leading-[0.95] font-light tracking-tight text-balance text-white italic sm:text-7xl md:text-8xl"
 			>
 				{#each site.heroWords as word, i (word)}
-					<span class="hero-word block" style={`--delay: ${i * 300}ms`}>{word}</span>
+					<span class="hero-word block" style={`--delay: ${300 + i * 750}ms`}>{word}</span>
 				{/each}
 			</h1>
 

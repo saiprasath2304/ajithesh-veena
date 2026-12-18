@@ -6,7 +6,7 @@
 		class: className = '',
 		size = 'md',
 		variant = 'default'
-	}: { class?: string; size?: 'sm' | 'md'; variant?: 'default' | 'inverted' } = $props();
+	}: { class?: string; size?: 'sm' | 'md'; variant?: 'default' | 'inverted' | 'plain' } = $props();
 
 	/**
 	 * Brand glyphs as raw SVG path data (24x24 viewBox).
@@ -32,7 +32,7 @@
 		link: 'M3.9 12a5 5 0 0 1 5-5h3.1v2H8.9a3 3 0 0 0 0 6H12v2H8.9a5 5 0 0 1-5-5Zm6.1-1h4v2h-4v-2Zm2-4h3.1a5 5 0 0 1 0 10H12v-2h3.1a3 3 0 0 0 0-6H12V7Z'
 	};
 
-	const iconSize = $derived(size === 'sm' ? 'size-4' : 'size-5');
+	const iconSize = $derived(variant === 'plain' ? 'size-6' : size === 'sm' ? 'size-4' : 'size-5');
 	const boxSize = $derived(size === 'sm' ? 'size-9' : 'size-11');
 </script>
 
@@ -50,7 +50,9 @@
 						'group flex items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
 						variant === 'inverted'
 							? 'border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20'
-							: 'border border-border bg-card text-muted-foreground hover:border-primary hover:text-primary',
+							: variant === 'plain'
+								? 'text-foreground transition-[color,scale] duration-300 ease-out hover:scale-110 hover:text-primary'
+								: 'border border-border bg-card text-muted-foreground hover:border-primary hover:text-primary',
 						boxSize
 					)}
 				>

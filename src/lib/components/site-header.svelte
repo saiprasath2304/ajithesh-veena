@@ -19,7 +19,7 @@
 			{#each site.nav as item (item.href)}
 				<a
 					href={item.href}
-					class="flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-primary-foreground/90 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground"
+					class="flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-primary-foreground/90 transition-[color,background-color,scale] duration-300 ease-out hover:scale-110 hover:bg-primary-foreground/10 hover:text-primary-foreground"
 				>
 					<NavIcon key={item.icon} class="size-5" />
 					{item.label}
@@ -52,10 +52,13 @@
 						{#each site.nav as item (item.href)}
 							<a
 								href={item.href}
-								class="flex items-center gap-3 rounded-md px-2 py-3 text-base text-foreground/90 transition-colors hover:bg-muted hover:text-foreground"
+								class="group flex items-center gap-3 rounded-md px-2 py-3 text-base text-foreground/90 transition-colors hover:bg-muted hover:text-foreground"
 								onclick={() => (mobileOpen = false)}
 							>
-								<NavIcon key={item.icon} class="size-5 text-primary" />
+								<NavIcon
+									key={item.icon}
+									class="size-5 text-primary transition-[scale] duration-300 ease-out group-hover:scale-125"
+								/>
 								{item.label}
 							</a>
 						{/each}
@@ -64,4 +67,6 @@
 			</Sheet.Root>
 		</div>
 	</div>
+	<!-- gold temple-spire band hanging from the header, like a silk-saree border -->
+	<div class="temple-border-down pointer-events-none absolute inset-x-0 top-full" aria-hidden="true"></div>
 </header>

@@ -20,6 +20,7 @@
 
 <Section
 	id="media"
+	class="pt-24 md:pt-28"
 	eyebrow="Media"
 	title="Photos & press"
 	lead="A short bio for programme notes and press, alongside a few photos from performances."
